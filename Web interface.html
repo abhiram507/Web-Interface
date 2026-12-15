@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Web Interface Designing — Record Programs</title>
+<meta name="claude:search" content="A reference page showing five HTML web-design lab programs (text styling, lists and images, tables, a menu form, a form with text/radio/checkbox controls). Each program has its full source code in a copyable white code panel plus a live rendered preview of its output below it. Looks like a clean white documentation/lab-record page with numbered program cards.">
+<style>
+:root{
+  --bg:#ffffff;
+  --panel:#ffffff;
+  --code-bg:#f6f7f9;
+  --border:#e3e5e8;
+  --text:#1a1d21;
+  --muted:#6b7280;
+  --accent:#2563eb;
+  --accent-soft:#eef2ff;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#fafafa; --panel:#ffffff; --code-bg:#f6f7f9; --border:#e3e5e8;
+    --text:#1a1d21; --muted:#6b7280; --accent:#2563eb; --accent-soft:#eef2ff;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#fafafa; --panel:#ffffff; --code-bg:#f6f7f9; --border:#e3e5e8;
+  --text:#1a1d21; --muted:#6b7280; --accent:#2563eb; --accent-soft:#eef2ff;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+header{padding:32px 20px 16px; max-width:900px; margin:0 auto;}
+header h1{font-size:1.6rem; margin:0 0 6px;}
+header p{color:var(--muted); margin:0; font-size:.95rem;}
+main{max-width:900px; margin:0 auto; padding:0 16px 60px;}
+.card{
+  background:var(--panel); border:1px solid var(--border); border-radius:14px;
+  margin:20px 0; overflow:hidden;
+}
+.card-head{padding:16px 18px 4px;}
+.card-head h2{font-size:1.05rem; margin:0 0 4px; display:flex; gap:8px; align-items:center;}
+.num{
+  background:var(--accent); color:#fff; width:24px; height:24px; border-radius:7px;
+  display:inline-flex; align-items:center; justify-content:center; font-size:.8rem; flex:none;
+}
+.card-head .desc{color:var(--muted); font-size:.85rem; margin:0 0 10px;}
+.tabs{display:flex; gap:6px; padding:0 18px; border-bottom:1px solid var(--border);}
+.tab{
+  border:none; background:none; padding:9px 4px; font-size:.82rem; color:var(--muted);
+  cursor:pointer; border-bottom:2px solid transparent; font-weight:600;
+}
+.tab.active{color:var(--accent); border-bottom-color:var(--accent);}
+.pane{display:none;}
+.pane.active{display:block;}
+.code-wrap{position:relative; background:var(--code-bg); border-top:1px solid var(--border);}
+.copy-btn{
+  position:absolute; top:10px; right:10px; background:#fff; border:1px solid var(--border);
+  border-radius:7px; padding:5px 10px; font-size:.75rem; cursor:pointer; color:var(--text);
+}
+.copy-btn:active{background:var(--accent-soft);}
+pre{
+  margin:0; padding:16px 16px 16px 16px; overflow-x:auto; font-size:.78rem; line-height:1.5;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; white-space:pre;
+}
+.out-wrap{padding:14px 18px 18px;}
+.out-label{font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 8px; font-weight:700;}
+iframe{
+  width:100%; height:260px; border:1px solid var(--border); border-radius:10px; background:#fff;
+}
+.note{font-size:.72rem; color:var(--muted); margin:8px 18px 14px;}
+footer{text-align:center; color:var(--muted); font-size:.78rem; padding:20px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>Web Interface Designing — Record Programs</h1>
+  <p>Five HTML lab programs with full source, a copy button, and a live rendered preview of the actual output.</p>
+</header>
+<main id="main"></main>
+<footer>Each program runs exactly as written — copy it into a .html file in VS Code and open it in a browser (or use Live Server) to get the same output shown here.</footer>
+
+<script>
+const programs = [
+  {
+    title: "Text formatting, headings, font & background styling",
+    desc: "Bold, italics, underline, headings (h1–h6), font tag, background color, paragraph, line break, horizontal rule, pre tag.",
+    note: "The original uses an <image> path (d:/html.jpg) that only exists on the author's PC, so the photo shows broken in any other environment — that's expected, not an error.",
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>HTML Styling Showcase</title>
+  <font face="timesnewroman" size="15" color="green">HTML DOCUMENT</font>
+</head>
+<body bgcolor="pink">
+  <center><img src="d:/html.jpg" height="150" width="150"></center>
+
+  <!-- Headings -->
+  <h1>This is Heading 1</h1>
+  <h2>This is Heading 2</h2>
+  <h3>This is Heading 3</h3>
+  <h4>This is Heading 4</h4>
+  <h5>This is Heading 5</h5>
+  <h6>This is Heading 6</h6>
+
+  <!-- Text formatting -->
+  <p><b>This text is bold.</b></p>
+  <p><i>This text is italic.</i></p>
+  <p><u>This text is underlined.</u></p>
+
+  <!-- Paragraph -->
+  <p>This is a sample paragraph that explains how various HTML tags affect the
+  appearance of content on the webpage</p>
+
+  <!-- Line Break -->
+  <p>This text ends here.<br>This appears on the next line.</p>
+
+  <!-- Horizontal Rule -->
+  <hr>
+
+  <!-- Preformatted Text -->
+  <pre>
+  "Hello, World!"
+  sayHello
+  </pre>
+</body>
+</html>`
+  },
+  {
+    title: "Ordered, unordered & nested lists + image",
+    desc: "Ordered list, unordered list, a nested list, and an image.",
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>List and Image Example</title>
+</head>
+<body>
+  <h1>HTML Lists & Image Example</h1>
+
+  <!-- Ordered List -->
+  <h2>Ordered List of Steps to Make Tea</h2>
+  <ol>
+    <li>Boil water</li>
+    <li>Add tea leaves</li>
+    <li>Let it steep</li>
+    <li>Pour into cup</li>
+  </ol>
+
+  <!-- Unordered List -->
+  <h2>Unordered List of Favorite Fruits</h2>
+  <ul>
+    <li>Mango</li>
+    <li>Banana</li>
+    <li>Orange</li>
+  </ul>
+
+  <!-- Nested List -->
+  <h2>Nested List of Subjects and Topics</h2>
+  <ul>
+    <li>Science
+      <ul>
+        <li>Physics</li>
+        <li>Chemistry</li>
+      </ul>
+    </li>
+    <li>Mathematics
+      <ol>
+        <li>Algebra</li>
+        <li>Geometry</li>
+      </ol>
+    </li>
+  </ul>
+
+  <!-- Image -->
+  <h2>Sample Image</h2>
+  <img src="https://via.placeholder.com/200" alt="Placeholder Image">
+</body>
+</html>`
+  },
+  {
+    title: "Table (4 rows × 5 columns) with an image in one cell",
+    desc: "A bordered table with header row, four data rows, and an image placed in one column.",
+    note: "The <img> uses the author's local file path (d:/html.jpg), so it shows broken outside their PC — swap in any image path to see it render.",
+    code: `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Table with Image</title>
+</head>
+<body>
+  <h2>Sample Table with Image</h2>
+  <table border="2">
+    <tr>
+      <th>Column 1</th>
+      <th>Column 2</th>
+      <th>Column 3</th>
+      <th>Column 4</th>
+      <th>Column 5</th>
+    </tr>
+    <tr>
+      <td>Row 1</td>
+      <td>Data</td>
+      <td>Data</td>
+      <td>Data</td>
+      <td><img src="d:/html.jpg" alt="Sample Image"></td>
+    </tr>
+    <tr>
+      <td>Row 2</td>
+      <td>Data</td>
+      <td>Data</td>
+      <td>Data</td>
+      <td>Data</td>
+    </tr>
+    <tr>
+      <td>Row 3</td>
+      <td>Data</td>
+      <td>Data</td>
+      <td>Data</td>
+      <td>Data</td>
+    </tr>
+  </table>
+</body>
+</html>`
+  },
+  {
+    title: "Menu form using a dropdown (select)",
+    desc: "A simple menu-selection form built with a <select> dropdown and a submit button.",
+    code: `<!DOCTYPE html>
+<html>
+<head>
+  <title>Menu Form</title>
+</head>
+<body>
+  <h2>Select Your Favorite Dish</h2>
+  <form action="/submit-menu" method="post">
+    <label for="dish">Choose a dish:</label>
+    <select id="dish" name="dish">
+      <option value="biryani">Biryani</option>
+      <option value="pasta">Pasta</option>
+      <option value="parota">Parota</option>
+      <option value="noodles">Noodles</option>
+      <option value="pizza">Pizza</option>
+    </select>
+    <br><br>
+    <input type="submit" value="Submit">
+  </form>
+</body>
+</html>`
+  },
+  {
+    title: "Form with text box, radio buttons, checkboxes, submit & reset",
+    desc: "A registration-style form showing the four main control types asked for.",
+    code: `<!DOCTYPE html>
+<html>
+<head>
+  <title>HTML Form Example</title>
+</head>
+<body>
+  <h1>HTML Form Example</h1>
+  <form>
+    <!-- Text Input -->
+    <label for="name"><strong>Name:</strong></label>
+    <input type="text" id="name" name="name" placeholder="Enter your name" required>
+    <br/><br/>
+
+    <!-- Radio Buttons -->
+    <label><strong>Gender:</strong></label>
+    <input type="radio" id="male" name="gender" value="male">
+    <label for="male">Male</label>
+    <input type="radio" id="female" name="gender" value="female">
+    <label for="female">Female</label>
+    <br/><br/>
+
+    <!-- Checkboxes -->
+    <label><strong>Hobbies:</strong></label>
+    <input type="checkbox" id="reading" name="hobbies" value="reading">
+    <label for="reading">Reading</label>
+    <input type="checkbox" id="traveling" name="hobbies" value="traveling">
+    <label for="traveling">Traveling</label>
+    <input type="checkbox" id="sports" name="hobbies" value="sports">
+    <label for="sports">Sports</label>
+    <br/><br/>
+
+    <!-- Submit Button -->
+    <button type="submit">Submit</button>
+    <!-- Reset Button -->
+    <button type="Reset">Reset</button>
+  </form>
+</body>
+</html>`
+  }
+];
+
+const main = document.getElementById('main');
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+programs.forEach((p, i) => {
+  const card = document.createElement('section');
+  card.className = 'card';
+  card.innerHTML = `
+    <div class="card-head">
+      <h2><span class="num">${i+1}</span> ${esc(p.title)}</h2>
+      <p class="desc">${esc(p.desc)}</p>
+    </div>
+    <div class="tabs">
+      <button class="tab active" data-tab="code">Code</button>
+      <button class="tab" data-tab="out">Output</button>
+    </div>
+    <div class="pane active" data-pane="code">
+      <div class="code-wrap">
+        <button class="copy-btn">Copy</button>
+        <pre><code></code></pre>
+      </div>
+      ${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
+    </div>
+    <div class="pane" data-pane="out">
+      <div class="out-wrap">
+        <p class="out-label">Rendered output</p>
+        <iframe sandbox="allow-same-origin"></iframe>
+      </div>
+    </div>
+  `;
+  main.appendChild(card);
+
+  const codeEl = card.querySelector('pre code');
+  codeEl.textContent = p.code;
+
+  const iframe = card.querySelector('iframe');
+  iframe.srcdoc = p.code;
+
+  const copyBtn = card.querySelector('.copy-btn');
+  copyBtn.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(p.code);
+      copyBtn.textContent = 'Copied!';
+      setTimeout(() => copyBtn.textContent = 'Copy', 1400);
+    } catch (e) {
+      copyBtn.textContent = 'Press Ctrl+C';
+      setTimeout(() => copyBtn.textContent = 'Copy', 1400);
+    }
+  });
+
+  const tabs = card.querySelectorAll('.tab');
+  const panes = card.querySelectorAll('.pane');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      panes.forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      card.querySelector(`.pane[data-pane="${tab.dataset.tab}"]`).classList.add('active');
+    });
+  });
+});
+</script>
+</body>
+</html>
